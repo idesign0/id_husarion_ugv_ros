@@ -16,6 +16,7 @@
 #define HUSARION_UGV_MANAGER_HUSARION_UGV_MANAGER_PLUGINS_COMMAND_HANDLER_HPP_
 
 #include <fcntl.h>
+#include <unistd.h>
 #include <sys/wait.h>
 
 #include <atomic>
