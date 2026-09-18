@@ -27,6 +27,15 @@ foreach(PACKAGE IN ITEMS ${PACKAGE_DEPENDENCIES})
   find_package(${PACKAGE} REQUIRED)
 endforeach()
 
+# target_link_libraries(... yaml-cpp) below links the bare `yaml-cpp` target, which only
+# classic/vendored yaml-cpp configs create. brew's yaml-cpp (and newer upstream) export only
+# `yaml-cpp::yaml-cpp`, so the bare name is not a target and the linker falls through to a plain
+# `-lyaml-cpp` -> "ld: library 'yaml-cpp' not found" on macOS. Alias the namespaced target back to
+# the bare name so every existing link site resolves.
+if(NOT TARGET yaml-cpp AND TARGET yaml-cpp::yaml-cpp)
+  add_library(yaml-cpp ALIAS yaml-cpp::yaml-cpp)
+endif()
+
 include_directories(include)
 
 add_library(call_set_bool_service_bt_node SHARED
